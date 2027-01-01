@@ -252,7 +252,7 @@ export default function MailList({ archived = false }: { archived?: boolean }) {
 											handleRowClick(email);
 										}
 									}}
-									className={`group flex items-center gap-3 w-full text-left cursor-pointer transition-colors border-b border-kumo-line px-4 py-2.5 md:px-6 md:py-3 ${
+									className={`group relative flex items-center gap-3 w-full text-left cursor-pointer transition-colors border-b border-kumo-line px-4 py-2.5 md:px-6 md:py-3 ${
 										isPanelOpen ? "md:px-4 md:py-2.5" : ""
 									} ${isSelected ? "bg-kumo-tint" : "hover:bg-kumo-tint"}`}
 								>
@@ -322,7 +322,7 @@ export default function MailList({ archived = false }: { archived?: boolean }) {
 										</div>
 									</div>
 
-									<div className="hidden md:flex w-16 shrink-0 items-center justify-end gap-0.5 invisible opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+									<div className="absolute right-2 top-1/2 z-10 -translate-y-1/2 hidden md:flex items-center gap-0.5 rounded-md bg-kumo-base/95 px-1 shadow-sm invisible opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
 										{archived ? (
 											<>
 												<Tooltip content={t("archive.restore")} asChild>
