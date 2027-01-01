@@ -15,7 +15,7 @@ export default function HomeRoute() {
 	if (!isLoading && mailboxes.length === 1) {
 		return (
 			<Navigate
-				to={`/mailbox/${encodeURIComponent(mailboxes[0].id)}/emails/inbox`}
+				to={`/mailbox/${encodeURIComponent(mailboxes[0].email)}/emails/inbox`}
 				replace
 			/>
 		);
@@ -57,8 +57,8 @@ export default function HomeRoute() {
 					<div className="rounded-xl border border-kumo-line bg-kumo-base overflow-hidden">
 						{mailboxes.map((mailbox, index) => (
 							<RouterLink
-								key={mailbox.id}
-								to={`/mailbox/${encodeURIComponent(mailbox.id)}/emails/inbox`}
+								key={mailbox.email}
+								to={`/mailbox/${encodeURIComponent(mailbox.email)}/emails/inbox`}
 								className={`group flex items-center gap-4 px-5 py-4 no-underline transition-colors hover:bg-kumo-tint ${
 									index > 0 ? "border-t border-kumo-line" : ""
 								}`}

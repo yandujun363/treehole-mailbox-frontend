@@ -322,7 +322,7 @@ export default function MailList({ archived = false }: { archived?: boolean }) {
 										</div>
 									</div>
 
-									<div className="hidden group-hover:flex items-center shrink-0">
+									<div className="hidden md:flex w-16 shrink-0 items-center justify-end gap-0.5 invisible opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
 										{archived ? (
 											<>
 												<Tooltip content={t("archive.restore")} asChild>

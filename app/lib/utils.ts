@@ -61,7 +61,7 @@ export function getSnippetText(
  */
 export function rewriteInlineImages(
 	body: string,
-	mailboxId: string,
+	mailboxEmail: string,
 	emailId: string,
 	attachments?: {
 		id: string;
@@ -80,7 +80,7 @@ export function rewriteInlineImages(
 		if (attachment.content_id) {
 			const url =
 				attachment.url ||
-				`/api/v1/mailboxes/${mailboxId}/emails/${emailId}/attachments/${attachment.id}`;
+				`/api/v1/mailboxes/${mailboxEmail}/emails/${emailId}/attachments/${attachment.id}`;
 			const cid = attachment.content_id.startsWith("<")
 				? attachment.content_id.slice(1, -1)
 				: attachment.content_id;
@@ -107,20 +107,20 @@ export function getNonInlineAttachments(
 }
 
 export function getAttachmentUrl(
-	mailboxId: string,
+	mailboxEmail: string,
 	emailId: string,
 	attachmentId: string,
 	url?: string | null,
 ): string {
 	return (
 		url ||
-		`/api/v1/mailboxes/${mailboxId}/emails/${emailId}/attachments/${attachmentId}`
+		`/api/v1/mailboxes/${mailboxEmail}/emails/${emailId}/attachments/${attachmentId}`
 	);
 }
 
-export function getObsUrl(emailId: string, mailboxId?: string): string {
+export function getObsUrl(emailId: string, mailboxEmail?: string): string {
 	const params = new URLSearchParams();
-	if (mailboxId) params.set("mailbox", mailboxId);
+	if (mailboxEmail) params.set("mailbox", mailboxEmail);
 	const query = params.toString();
 	const path = `/obs/${encodeURIComponent(emailId)}${query ? `?${query}` : ""}`;
 	if (typeof window === "undefined") return path;

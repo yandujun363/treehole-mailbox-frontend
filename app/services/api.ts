@@ -3,6 +3,7 @@
 // Requests go to the same-origin /api/v1 prefix. In production nginx proxies
 // that path to the backend and injects the read token; in development Vite's
 // proxy does the same. The browser never needs to hold the token.
+// Mailboxes are identified by their email address throughout this API.
 
 import type {
 	Email,
@@ -98,7 +99,6 @@ const api = {
 		get<{
 			domains: string[];
 			emailAddresses: string[];
-			mailboxId: string | null;
 			mailboxes?: Mailbox[];
 		}>("/config"),
 

@@ -45,9 +45,10 @@ export default function ObsRoute() {
 
 	const { data: mailboxes = [], isLoading: mailboxesLoading } = useMailboxes();
 	const mailboxId =
-		requestedMailbox && mailboxes.some((mailbox) => mailbox.id === requestedMailbox)
+		requestedMailbox &&
+		mailboxes.some((mailbox) => mailbox.email === requestedMailbox)
 			? requestedMailbox
-			: mailboxes[0]?.id;
+			: mailboxes[0]?.email;
 
 	const emailQuery = useQuery<Email | null>({
 		queryKey: ["obs", "email", mailboxId, emailId ?? "latest"],

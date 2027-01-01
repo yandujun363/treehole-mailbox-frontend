@@ -8,7 +8,6 @@ export interface MailboxSettings {
 }
 
 export interface Mailbox {
-	id: string;
 	email: string;
 	name: string;
 	settings?: MailboxSettings;
