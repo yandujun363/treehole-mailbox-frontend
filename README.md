@@ -112,7 +112,7 @@ server {
     # Recommended: let nginx serve pre-extracted annex files directly.
     # The backend's annex extension allowlist avoids html/svg/js active content.
     location /files/ {
-        alias /opt/nodescript/treehole-mailbox-backend/data/;
+        alias /srv/treehole-mailbox-backend/data/;
         add_header X-Content-Type-Options nosniff always;
     }
 
@@ -129,6 +129,10 @@ Notes:
 - `location /files/ { alias ...; }` bypasses the backend read token. Put the
   whole internal origin behind authentication, or proxy `/files/` to the
   backend (which then checks the injected token) instead of aliasing it.
+- The nginx user also needs read permission for the annex files. The backend
+  creates directories/files as group-readable by default (`0750` / `0640`);
+  add the nginx user to the backend group or use ACLs. See the backend's
+  deployment documentation.
 - Never commit real tokens, hostnames, or server paths to this repository.
 - The public submission endpoint belongs to the backend's own nginx
   configuration; this frontend is only for the internal read view.
