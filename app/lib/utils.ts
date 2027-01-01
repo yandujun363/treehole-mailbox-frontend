@@ -106,6 +106,34 @@ export function getNonInlineAttachments(
 	);
 }
 
+const PREVIEWABLE_IMAGE_TYPES = new Set([
+	"image/png",
+	"image/jpeg",
+	"image/jpg",
+	"image/gif",
+	"image/webp",
+	"image/bmp",
+	"image/avif",
+	"image/x-icon",
+	"image/vnd.microsoft.icon",
+	"image/ico",
+]);
+
+/**
+ * Only raster images that browsers render reliably in an <img> get a preview
+ * dialog. SVG/HTML attachments are stored with a safe .bin extension by the
+ * backend, so they are downloaded instead of rendered inline.
+ */
+export function isPreviewableImage(attachment: {
+	mimetype?: string | null;
+}): boolean {
+	const mime = String(attachment.mimetype || "")
+		.split(";")[0]
+		.trim()
+		.toLowerCase();
+	return PREVIEWABLE_IMAGE_TYPES.has(mime);
+}
+
 export function getAttachmentUrl(
 	mailboxEmail: string,
 	emailId: string,

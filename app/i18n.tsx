@@ -89,6 +89,8 @@ const en: Dict = {
 
 	"attachments.headingOne": "{{count}} attachment",
 	"attachments.headingMany": "{{count}} attachments",
+	"attachments.viewImage": "View image",
+	"attachments.downloadImage": "Download image",
 
 	"search.title": "Search results",
 	"search.back": "Back to inbox",
@@ -183,6 +185,8 @@ const zh: Dict = {
 
 	"attachments.headingOne": "{{count}} 个附件",
 	"attachments.headingMany": "{{count}} 个附件",
+	"attachments.viewImage": "查看大图",
+	"attachments.downloadImage": "下载图片",
 
 	"search.title": "搜索结果",
 	"search.back": "返回收件箱",

@@ -2,10 +2,15 @@
 // Licensed under the Apache 2.0 license found in the LICENSE file or at:
 //     https://opensource.org/licenses/Apache-2.0
 
+import { useMemo } from "react";
 import EmailAttachmentList from "~/components/EmailAttachmentList";
 import EmailIframe from "~/components/EmailIframe";
 import { useI18n } from "~/i18n";
-import { formatDetailDate, rewriteInlineImages } from "~/lib/utils";
+import {
+	downloadFile,
+	formatDetailDate,
+	rewriteInlineImages,
+} from "~/lib/utils";
 import type { Email } from "~/types";
 
 interface SingleMessageViewProps {
@@ -23,6 +28,13 @@ export default function SingleMessageView({
 	hideSenderHeader = false,
 }: SingleMessageViewProps) {
 	const { t } = useI18n();
+	const imageFilenames = useMemo(() => {
+		const map: Record<string, string> = {};
+		for (const attachment of email.attachments ?? []) {
+			if (attachment.url) map[attachment.url] = attachment.filename;
+		}
+		return map;
+	}, [email.attachments]);
 
 	return (
 		<div className="flex flex-col h-full">
@@ -57,6 +69,16 @@ export default function SingleMessageView({
 						email.id,
 						email.attachments,
 					)}
+					imageFilenames={imageFilenames}
+					imageZoomLabel={t("attachments.viewImage")}
+					imageDownloadLabel={t("attachments.downloadImage")}
+					onImageAction={(action, image) => {
+						if (action === "download") {
+							downloadFile(image.url, image.filename);
+						} else {
+							onPreviewImage(image.url, image.filename);
+						}
+					}}
 				/>
 			</div>
 

@@ -3,6 +3,7 @@
 //     https://opensource.org/licenses/Apache-2.0
 
 import { Button, Dialog } from "@cloudflare/kumo";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { useI18n } from "~/i18n";
 import { downloadFile } from "~/lib/utils";
 import type { Email } from "~/types";
@@ -75,8 +76,11 @@ export default function EmailPanelDialogs({
 					if (!open) onCloseSource();
 				}}
 			>
-				<Dialog size="lg">
-					<Dialog.Title>
+				<Dialog
+					size="lg"
+					className="min-w-0 p-5 sm:min-w-[32rem] sm:p-6"
+				>
+					<Dialog.Title className="break-words text-lg font-semibold leading-7 text-kumo-default">
 						{sourceViewEmail?.subject
 							? t("panel.sourceTitleWithSubject", {
 									subject: sourceViewEmail.subject,
@@ -84,7 +88,7 @@ export default function EmailPanelDialogs({
 							: t("panel.sourceTitle")}
 					</Dialog.Title>
 					{sourceViewEmail && (
-						<div className="mt-4 max-h-[60vh] overflow-y-auto">
+						<div className="mt-4 max-h-[60vh] overflow-y-auto rounded-lg border border-kumo-line">
 							<table className="w-full text-sm border-collapse">
 								<tbody>
 									{sourceHeaders.map((header, index) => (
@@ -109,7 +113,7 @@ export default function EmailPanelDialogs({
 							)}
 						</div>
 					)}
-					<div className="flex justify-end mt-4">
+					<div className="flex justify-end mt-5">
 						<Dialog.Close>
 							<Button variant="secondary" size="sm">
 								{t("common.close")}
@@ -125,18 +129,23 @@ export default function EmailPanelDialogs({
 					if (!open) onClosePreview();
 				}}
 			>
-				<Dialog size="lg">
-					<Dialog.Title>{previewImage?.filename}</Dialog.Title>
+				<Dialog
+					size="lg"
+					className="min-w-0 p-5 sm:min-w-[32rem] sm:p-6"
+				>
+					<Dialog.Title className="break-all text-base font-semibold leading-6 text-kumo-default">
+						{previewImage?.filename}
+					</Dialog.Title>
 					{previewImage && (
-						<div className="mt-4 flex flex-col items-center justify-center bg-kumo-tint/30 rounded-lg p-4 min-h-[200px]">
+						<div className="mt-4 flex items-center justify-center rounded-lg border border-kumo-line bg-kumo-tint/30 p-3 min-h-[160px]">
 							<img
 								src={previewImage.url}
 								alt={previewImage.filename}
-								className="max-w-full max-h-[70vh] object-contain rounded shadow-sm"
+								className="max-w-full max-h-[min(70vh,calc(100vh-12rem))] rounded object-contain shadow-sm"
 							/>
 						</div>
 					)}
-					<div className="flex justify-between items-center mt-4">
+					<div className="mt-5 flex flex-wrap items-center justify-end gap-2">
 						<Button
 							variant="secondary"
 							size="sm"
@@ -146,6 +155,7 @@ export default function EmailPanelDialogs({
 								}
 							}}
 						>
+							<DownloadSimpleIcon size={16} aria-hidden="true" />
 							{t("panel.downloadOriginal")}
 						</Button>
 						<Dialog.Close>
