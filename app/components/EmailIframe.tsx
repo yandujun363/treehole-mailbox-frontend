@@ -150,8 +150,8 @@ ul, ol { padding-left: 20px; margin: 4px 0; }
 				if (!cancelled) iframe.srcdoc = srcdoc;
 			});
 		};
-		iframe.src = "about:blank";
 		iframe.addEventListener("load", handleLoad, { once: true });
+		iframe.src = "about:blank";
 		return () => {
 			cancelled = true;
 			iframe.removeEventListener("load", handleLoad);
